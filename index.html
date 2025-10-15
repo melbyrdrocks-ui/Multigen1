@@ -1,0 +1,309 @@
+import React, { useState } from 'react';
+import { CheckCircle, XCircle, RefreshCw } from 'lucide-react';
+
+const GenerationQuiz = () => {
+  const [currentQuestion, setCurrentQuestion] = useState(0);
+  const [score, setScore] = useState(0);
+  const [showResult, setShowResult] = useState(false);
+  const [selectedAnswer, setSelectedAnswer] = useState(null);
+  const [answeredQuestions, setAnsweredQuestions] = useState([]);
+
+  const questions = [
+    {
+      question: "Which generation prefers instant messaging and expects real-time responses at work?",
+      options: [
+        "Baby Boomers (61-79)",
+        "Generation X (45-60)",
+        "Millennials (29-44)",
+        "Generation Z (13-28)"
+      ],
+      correct: 3,
+      explanation: "Gen Z are digital natives who grew up with instant messaging and expect quick, brief communications through platforms like Slack or text."
+    },
+    {
+      question: "Which generation values face-to-face meetings and phone calls as the primary communication methods?",
+      options: [
+        "Baby Boomers (61-79)",
+        "Generation X (45-60)",
+        "Millennials (29-44)",
+        "Generation Z (13-28)"
+      ],
+      correct: 0,
+      explanation: "Baby Boomers prefer in-person interactions and phone calls, viewing them as more personal and professional than digital communication."
+    },
+    {
+      question: "Which generation's biggest workplace challenge is often feeling undervalued for their experience?",
+      options: [
+        "Baby Boomers (61-79)",
+        "Generation X (45-60)",
+        "Millennials (29-44)",
+        "Generation Z (13-28)"
+      ],
+      correct: 0,
+      explanation: "Baby Boomers often feel their years of experience and expertise are overlooked in favor of newer, faster approaches preferred by younger colleagues."
+    },
+    {
+      question: "Which generation pioneered the concept of work-life balance and values autonomy above all?",
+      options: [
+        "Baby Boomers (61-79)",
+        "Generation X (45-60)",
+        "Millennials (29-44)",
+        "Generation Z (13-28)"
+      ],
+      correct: 1,
+      explanation: "Generation X was the first to push back against the 'live to work' mentality, prioritizing independence and work-life balance."
+    },
+    {
+      question: "Which generation expects continuous, real-time feedback rather than annual reviews?",
+      options: [
+        "Baby Boomers (61-79)",
+        "Generation X (45-60)",
+        "Millennials (29-44)",
+        "Generation Z (13-28)"
+      ],
+      correct: 3,
+      explanation: "Gen Z expects immediate feedback and ongoing dialogue about their performance, viewing annual reviews as outdated and ineffective."
+    },
+    {
+      question: "Which generation is most likely to view office presence as a sign of commitment and dedication?",
+      options: [
+        "Baby Boomers (61-79)",
+        "Generation X (45-60)",
+        "Millennials (29-44)",
+        "Generation Z (13-28)"
+      ],
+      correct: 0,
+      explanation: "Baby Boomers often equate physical presence in the office with dedication and work ethic, valuing 'face time' with leadership."
+    },
+    {
+      question: "Which generation's main challenge is feeling caught between older leadership styles and younger employee expectations?",
+      options: [
+        "Baby Boomers (61-79)",
+        "Generation X (45-60)",
+        "Millennials (29-44)",
+        "Generation Z (13-28)"
+      ],
+      correct: 1,
+      explanation: "Gen X often finds themselves in the middle, managing up to Boomers while managing down to Millennials and Gen Z with very different expectations."
+    },
+    {
+      question: "Which generation prioritizes purpose-driven work and needs to see meaningful impact?",
+      options: [
+        "Baby Boomers (61-79)",
+        "Generation X (45-60)",
+        "Millennials (29-44)",
+        "Generation Z (13-28)"
+      ],
+      correct: 2,
+      explanation: "Millennials strongly value purpose and meaning in their work, seeking alignment between personal values and organizational mission."
+    },
+    {
+      question: "Which generation prefers direct, no-nonsense communication and minimal corporate jargon?",
+      options: [
+        "Baby Boomers (61-79)",
+        "Generation X (45-60)",
+        "Millennials (29-44)",
+        "Generation Z (13-28)"
+      ],
+      correct: 1,
+      explanation: "Gen X values straight talk, efficiency, and getting to the point without excessive corporate speak or bureaucracy."
+    },
+    {
+      question: "Which generation's biggest challenge is often being perceived as 'job hoppers' or lacking loyalty?",
+      options: [
+        "Baby Boomers (61-79)",
+        "Generation X (45-60)",
+        "Millennials (29-44)",
+        "Generation Z (13-28)"
+      ],
+      correct: 2,
+      explanation: "Millennials are often criticized for changing jobs frequently, though they're typically seeking growth opportunities and meaningful work rather than showing disloyalty."
+    },
+    {
+      question: "Which generation expects mental health support and psychological safety as workplace essentials?",
+      options: [
+        "Baby Boomers (61-79)",
+        "Generation X (45-60)",
+        "Millennials (29-44)",
+        "Generation Z (13-28)"
+      ],
+      correct: 3,
+      explanation: "Gen Z has normalized mental health conversations and expects workplaces to provide support, boundaries, and psychological safety as standard practice."
+    },
+    {
+      question: "Which generation prefers collaborative teamwork and regular check-ins with managers?",
+      options: [
+        "Baby Boomers (61-79)",
+        "Generation X (45-60)",
+        "Millennials (29-44)",
+        "Generation Z (13-28)"
+      ],
+      correct: 2,
+      explanation: "Millennials value collaboration and frequent feedback, preferring ongoing dialogue with managers rather than working in isolation."
+    }
+  ];
+
+  const handleAnswer = (selectedIndex) => {
+    setSelectedAnswer(selectedIndex);
+    const isCorrect = selectedIndex === questions[currentQuestion].correct;
+    
+    setAnsweredQuestions([...answeredQuestions, {
+      question: currentQuestion,
+      selectedAnswer: selectedIndex,
+      correct: isCorrect
+    }]);
+
+    if (isCorrect) {
+      setScore(score + 1);
+    }
+
+    setTimeout(() => {
+      if (currentQuestion + 1 < questions.length) {
+        setCurrentQuestion(currentQuestion + 1);
+        setSelectedAnswer(null);
+      } else {
+        setShowResult(true);
+      }
+    }, 2000);
+  };
+
+  const restartQuiz = () => {
+    setCurrentQuestion(0);
+    setScore(0);
+    setShowResult(false);
+    setSelectedAnswer(null);
+    setAnsweredQuestions([]);
+  };
+
+  const getScoreMessage = () => {
+    const percentage = (score / questions.length) * 100;
+    if (percentage >= 90) return "Outstanding! You're an intergenerational communication expert!";
+    if (percentage >= 75) return "Great job! You have strong awareness of generational differences.";
+    if (percentage >= 60) return "Good effort! You're on your way to better intergenerational understanding.";
+    return "Keep learning! Understanding generational differences takes practice.";
+  };
+
+  if (showResult) {
+    return (
+      <div className="max-w-2xl mx-auto p-6 bg-white rounded-lg shadow-lg">
+        <div className="text-center mb-6">
+          <h2 className="text-3xl font-bold text-gray-800 mb-2">Quiz Complete!</h2>
+          <div className="text-5xl font-bold text-blue-600 my-4">
+            {score} / {questions.length}
+          </div>
+          <p className="text-xl text-gray-700 mb-6">{getScoreMessage()}</p>
+        </div>
+
+        <div className="mb-6">
+          <h3 className="text-xl font-semibold mb-3">Review Your Answers:</h3>
+          {answeredQuestions.map((answer, index) => (
+            <div key={index} className="mb-3 p-3 bg-gray-50 rounded">
+              <div className="flex items-start gap-2">
+                {answer.correct ? (
+                  <CheckCircle className="text-green-600 flex-shrink-0 mt-1" size={20} />
+                ) : (
+                  <XCircle className="text-red-600 flex-shrink-0 mt-1" size={20} />
+                )}
+                <div className="flex-1">
+                  <p className="font-medium text-gray-800 mb-1">
+                    Q{index + 1}: {questions[answer.question].question}
+                  </p>
+                  <p className="text-sm text-gray-600">
+                    Your answer: {questions[answer.question].options[answer.selectedAnswer]}
+                  </p>
+                  {!answer.correct && (
+                    <p className="text-sm text-green-700 font-medium">
+                      Correct answer: {questions[answer.question].options[questions[answer.question].correct]}
+                    </p>
+                  )}
+                  <p className="text-sm text-gray-600 mt-1 italic">
+                    {questions[answer.question].explanation}
+                  </p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <button
+          onClick={restartQuiz}
+          className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition flex items-center justify-center gap-2"
+        >
+          <RefreshCw size={20} />
+          Take Quiz Again
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="max-w-2xl mx-auto p-6 bg-white rounded-lg shadow-lg">
+      <div className="mb-6">
+        <div className="flex justify-between items-center mb-4">
+          <span className="text-sm font-medium text-gray-600">
+            Question {currentQuestion + 1} of {questions.length}
+          </span>
+          <span className="text-sm font-medium text-gray-600">
+            Score: {score}
+          </span>
+        </div>
+        <div className="w-full bg-gray-200 rounded-full h-2">
+          <div
+            className="bg-blue-600 h-2 rounded-full transition-all duration-300"
+            style={{ width: `${((currentQuestion + 1) / questions.length) * 100}%` }}
+          />
+        </div>
+      </div>
+
+      <h2 className="text-2xl font-bold text-gray-800 mb-6">
+        {questions[currentQuestion].question}
+      </h2>
+
+      <div className="space-y-3">
+        {questions[currentQuestion].options.map((option, index) => {
+          let buttonClass = "w-full text-left p-4 rounded-lg border-2 transition-all ";
+          
+          if (selectedAnswer === null) {
+            buttonClass += "border-gray-200 hover:border-blue-400 hover:bg-blue-50";
+          } else if (index === questions[currentQuestion].correct) {
+            buttonClass += "border-green-500 bg-green-50";
+          } else if (index === selectedAnswer) {
+            buttonClass += "border-red-500 bg-red-50";
+          } else {
+            buttonClass += "border-gray-200 opacity-50";
+          }
+
+          return (
+            <button
+              key={index}
+              onClick={() => selectedAnswer === null && handleAnswer(index)}
+              disabled={selectedAnswer !== null}
+              className={buttonClass}
+            >
+              <div className="flex items-center justify-between">
+                <span className="font-medium">{option}</span>
+                {selectedAnswer !== null && index === questions[currentQuestion].correct && (
+                  <CheckCircle className="text-green-600" size={24} />
+                )}
+                {selectedAnswer === index && index !== questions[currentQuestion].correct && (
+                  <XCircle className="text-red-600" size={24} />
+                )}
+              </div>
+            </button>
+          );
+        })}
+      </div>
+
+      {selectedAnswer !== null && (
+        <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
+          <p className="text-gray-700">
+            <span className="font-semibold">Explanation: </span>
+            {questions[currentQuestion].explanation}
+          </p>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default GenerationQuiz;
